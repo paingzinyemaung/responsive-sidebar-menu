@@ -37,6 +37,7 @@ body.dark {
     --sidebar-color: #242526;
     --primary-color: #3A3B3C;
     --primary-color-light: #3A3B3C;
+    /* --primary-color-light: #f6f5ff; */
     --toggle-color: #FFF;
     --text-color: #CCC;
 }
@@ -50,6 +51,11 @@ body.dark {
     height: 100%;
     padding: 10px 14px;
     background-color: var(--sidebar-color);
+    transition: var(--tran-05);
+}
+
+.sidebar.close {
+    width: 88px;
 }
 
 /* === Resuable CSS === */
@@ -57,6 +63,13 @@ body.dark {
     font-size: 16px;
     font-weight: 500;
     color: var(--text-color);
+    transition: var(--tran-03);
+    white-space: nowrap;
+    opacity: 1;
+}
+
+.sidebar.close .text{
+    opacity: 0;
 }
 
 .sidebar .image {
@@ -119,7 +132,8 @@ body.dark {
     position: absolute;
     top: 50%;
     right: -25px;
-    transform: translateY(-50%);
+    /* transform: translateY(-50%); */
+    transform: translateY(-50%) rotate(180deg);
     height: 25px;
     width: 25px;
     background-color: var(--primary-color);
@@ -130,10 +144,20 @@ body.dark {
     align-items: center;
     justify-content: center;
     font-size: 22px;
+    transition: var(--tran-03);
+}
+
+.sidebar.close header .toggle {
+    transform: translateY(-50%);
+    /* color: var(--text-color); */
+}
+body.dark .sidebar header .toggle {
+    color: var(--text-color);
 }
 
 .sidebar .search-box {
     background: var(--primary-color-light);
+    border-radius: 6px;
 }
 
 .search-box input{
@@ -142,7 +166,7 @@ body.dark {
     background: var(--primary-color-light);
     border: none;
     outline: none;
-    border-radius: 6px;
+
 }
 
 .sidebar li a {
@@ -164,6 +188,11 @@ body.dark {
     color: var(--primary-color-light);
 }
 
+body.dark .sidebar li a:hover .icon,
+body.dark .sidebar li a:hover .text {
+    color: var(--text-color);
+}
+
 .sidebar .menu-bar {
     /* background: red; */
     height: calc(100% - 50px);
@@ -173,6 +202,8 @@ body.dark {
 }
 
 .menu-bar .mode {
+    position: relative;
+    border-radius: 6px;
     background: var(--primary-color-light);
 }
 
@@ -185,13 +216,24 @@ body.dark {
 
 .menu-bar .mode i {
     position: absolute;
+    transition: var(--tran-03);
 }
 
 .menu-bar .mode i.sun {
     opacity: 0;
 }
 
+body.dark .menu-bar .mode i.sun {
+    opacity: 1;
+}
+
+body.dark .menu-bar .mode i.moon {
+    opacity: 0;
+}
+
 .menu-bar .mode .toggle-switch {
+    position: absolute;
+    right: 0px;
     display: flex;
     height: 100%;
     min-width: 60px;
@@ -199,6 +241,8 @@ body.dark {
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    border-radius: 6px;
+    background: var(--primary-color-light);
 }
 
 .toggle-switch .switch {
